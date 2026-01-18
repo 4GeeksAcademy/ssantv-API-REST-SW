@@ -1,76 +1,61 @@
-<a href="https://www.breatheco.de"><img height="280" align="right" src="https://github.com/4GeeksAcademy/flask-rest-hello/blob/main/docs/assets/badge.png?raw=true"></a>
+# 🌌 StarWars Blog API
 
-# Plantilla de Flask para Desarrolladores Junior
+API REST para gestionar usuarios, planetas, personajes y favoritos.  
+Construida con **Flask** y **SQLAlchemy**.
 
-Crea API's con Flask en minutos, [📹 mira el tutorial en video](https://youtu.be/ORxQ-K3BzQA).
+---
 
-- [Documentación extensa aquí](https://start.4geeksacademy.com).
-- Integrado con Pipenv para la gestión de paquetes.
-- Despliegue rápido a render.com o heroku con `$ pipenv run deploy`.
-- Uso de archivo `.env`.
-- Integración de SQLAlchemy para la abstracción de bases de datos.
+## Endpoints de Usuarios
 
-## 1) Instalación
+| Método | URL                | Body                                                                                 | Descripción                            |
+| ------ | ------------------ | ------------------------------------------------------------------------------------ | -------------------------------------- |
+| GET    | `/users`           | -                                                                                    | Listar todos los usuarios              |
+| POST   | `/users`           | `{ "user_name": "Nombre", "email": "correo@mail.com", "password": "contraseña" }`    | Crear un nuevo usuario                 |
+| GET    | `/users/<user_id>` | -                                                                                    | Obtener datos de un usuario específico |
+| PUT    | `/users/<user_id>` | `{ "user_name": "NuevoNombre", "email": "nuevo@mail.com", "password": "nuevaPass" }` | Actualizar un usuario                  |
+| DELETE | `/users/<user_id>` | -                                                                                    | Eliminar un usuario                    |
 
-Esta plantilla se instala en unos segundos si la abres gratis con Codespaces (recomendado) o Gitpod.
-Omite estos pasos de instalación y salta al paso 2 si decides usar cualquiera de esos servicios.
+---
 
-> Importante: La plantilla está hecha para python 3.10 pero puedes cambiar la `python_version` en el Pipfile.
+## Endpoints de Planetas
 
-Los siguientes pasos se ejecutan automáticamente dentro de gitpod, si estás haciendo una instalación local debes hacerlos manualmente:
+| Método | URL                    | Body                                                                            | Descripción               |
+| ------ | ---------------------- | ------------------------------------------------------------------------------- | ------------------------- |
+| GET    | `/planets`             | -                                                                               | Listar todos los planetas |
+| POST   | `/planets`             | `{ "name": "Nombre", "gravity": 1, "climate": "clima", "rotation_period": 23 }` | Crear un nuevo planeta    |
+| GET    | `/planets/<planet_id>` | -                                                                               | Obtener un planeta        |
+| PUT    | `/planets/<planet_id>` | `{ "name": "NuevoNombre", "gravity": 1, "climate": "nuevoClima" }`              | Actualizar un planeta     |
+| DELETE | `/planets/<planet_id>` | -                                                                               | Eliminar un planeta       |
 
-```sh
-pipenv install;
-psql -U root -c 'CREATE DATABASE example;'
-pipenv run init;
-pipenv run migrate;
-pipenv run upgrade;
-```
+---
 
-> Nota: Los usuarios de Codespaces pueden conectarse a psql escribiendo: `psql -h localhost -U gitpod example`
+## Endpoints de Personajes
 
-## 2) Cómo empezar a codificar
+| Método | URL                      | Body                                               | Descripción                 |
+| ------ | ------------------------ | -------------------------------------------------- | --------------------------- |
+| GET    | `/people`                | -                                                  | Listar todos los personajes |
+| POST   | `/people`                | `{ "name": "Nombre", "origin_planet_id": 1 }`      | Crear un personaje          |
+| GET    | `/people/<character_id>` | -                                                  | Obtener un personaje        |
+| PUT    | `/people/<character_id>` | `{ "name": "NuevoNombre", "origin_planet_id": 1 }` | Actualizar un personaje     |
+| DELETE | `/people/<character_id>` | -                                                  | Eliminar un personaje       |
 
-Hay una API de ejemplo funcionando con una base de datos de ejemplo. Todo tu código de aplicación debe escribirse dentro de la carpeta `./src/`.
+---
 
-- src/main.py (aquí es donde debes codificar tus endpoints)
-- src/models.py (tus tablas de base de datos y lógica de serialización)
-- src/utils.py (algunas clases y funciones reutilizables)
-- src/admin.py (agrega tus modelos al administrador y gestiona tus datos fácilmente)
+## Endpoints de Favoritos
 
-Para una explicación más detallada, busca el tutorial dentro de la carpeta `docs`.
+| Método | URL                          | Body                                  | Descripción                        |
+| ------ | ---------------------------- | ------------------------------------- | ---------------------------------- |
+| GET    | `/users/<user_id>/favorites` | -                                     | Listar favoritos de un usuario     |
+| POST   | `/favorite/planet`           | `{ "user_id": 1, "planet_id": 2 }`    | Agregar un planeta a favoritos     |
+| POST   | `/favorite/people`           | `{ "user_id": 1, "character_id": 3 }` | Agregar un personaje a favoritos   |
+| DELETE | `/favorite/planet`           | `{ "user_id": 1, "planet_id": 2 }`    | Eliminar un planeta de favoritos   |
+| DELETE | `/favorite/people`           | `{ "user_id": 1, "character_id": 3 }` | Eliminar un personaje de favoritos |
 
-## Recuerda migrar cada vez que cambies tus modelos
+---
 
-Debes migrar y actualizar las migraciones por cada actualización que hagas a tus modelos:
+## Mejoras
 
-```bash
-$ pipenv run migrate # (para hacer las migraciones)
-$ pipenv run upgrade  # (para actualizar tu base de datos con las migraciones)
-```
+- Devolver nombres en favoritos en lugar de solo IDs:
+  Actualmente favorite_planets y favorite_characters devuelven solo los IDs.
 
-## Generar un diagrama de la base de datos
-
-Si deseas visualizar la estructura de tu base de datos en forma de diagrama, puedes generarlo con el siguiente comando:
-
-```bash
-$ pipenv run diagram
-```
-
-Este comando generará un archivo con el diagrama de la base de datos basado en los modelos definidos en `src/models.py`.
-
-## Verifica tu API en vivo
-
-1. Una vez que ejecutes el comando `pipenv run start` tu API comenzará a ejecutarse en vivo y podrás abrirla haciendo clic en la pestaña "ports" y luego haciendo clic en "open browser".
-
-> ✋ Si estás trabajando en una nube de codificación como [Codespaces](https://docs.github.com/en/codespaces/developing-in-codespaces/forwarding-ports-in-your-codespace#sharing-a-port) o [Gitpod](https://www.gitpod.io/docs/configure/workspaces/ports#configure-port-visibility) asegúrate de que tu puerto reenviado sea público.
-
-## Publica/Despliega tu sitio web!
-
-Esta plantilla está 100% lista para desplegarse con Render.com y Heroku en cuestión de minutos. Por favor lee la [documentación oficial al respecto](https://start.4geeksacademy.com/deploy).
-
-### Contribuidores
-
-Esta plantilla fue construida como parte del [Bootcamp de Codificación](https://4geeksacademy.com/us/coding-bootcamp) de 4Geeks Academy por [Alejandro Sanchez](https://twitter.com/alesanchezr) y muchos otros contribuidores. Descubre más sobre nuestro [Curso de Desarrollador Full Stack](https://4geeksacademy.com/us/coding-bootcamps/part-time-full-stack-developer), y [Bootcamp de Ciencia de Datos](https://4geeksacademy.com/us/coding-bootcamps/datascience-machine-learning).
-
-Puedes encontrar otras plantillas y recursos como este en la [página de github de la escuela](https://github.com/4geeksacademy/).
+- Evitar duplicados en favoritos, comprobando si ya existe antes de crearlo de nuevo.
